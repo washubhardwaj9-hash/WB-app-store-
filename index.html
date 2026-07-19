@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WB App Store — Android Apps &amp; Games</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0id2JHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0M2RkYzRCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM3QzVDRkYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9IndiU2hlZW4iIGN4PSIzMCUiIGN5PSIyMCUiIHI9IjcwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC4zNSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjYwJSIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KCiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9InVybCgjd2JHcmFkKSIvPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE2IiBmaWxsPSJ1cmwoI3diU2hlZW4pIi8+CgogIDx0ZXh0IHg9IjMyIiB5PSI0MyIgZm9udC1mYW1pbHk9IidTcGFjZSBHcm90ZXNrJywgJ0FyaWFsIEJsYWNrJywgc2Fucy1zZXJpZiIKICAgICAgICBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjI2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIgogICAgICAgIGZpbGw9IiMxMDEzMEEiIGxldHRlci1zcGFjaW5nPSItMSI+V0I8L3RleHQ+Cjwvc3ZnPgo=" />
+<meta name="description" content="Discover and download trending Android apps and games." />
+<meta name="google-site-verification" content="GEqv9YxrHij5SEtMk6-PMgqbNW3ZnaWMJuqOSuWvaN0" />
+<script>
+  (function(){
+    var t = localStorage.getItem("nexus_theme") || "dark";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<style>
+/* ============================================================
+   style.css — Nexus Store
+   Design tokens live in :root / [data-theme]. Components below
+   are organized by section: base, layout, header, chips, cards,
+   details page, auth pages, reviews, footer, responsive.
+   ============================================================ */
+
+/* ---------- Fonts ---------- */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap");
+
+/* ---------- Tokens ---------- */
+:root {
+  --accent: #c6ff3d;
+  --accent-ink: #10130a;
+  --accent2: #7c5cff;
+  --danger: #ff5c7a;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --header-h: 64px;
+  --transition: 160ms ease;
+}
+
+[data-theme="dark"] {
+  --bg: #101014;
+  --surface: #1b1c22;
+  --surface-2: #23252c;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #f4f4f6;
+  --muted: #9a9ca6;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] {
+  --bg: #f6f6f9;
+  --surface: #ffffff;
+  --surface-2: #eeeef3;
+  --border: rgba(16, 17, 20, 0.08);
+  --text: #14151a;
+  --muted: #62636d;
+  --shadow: 0 12px 28px rgba(20, 21, 26, 0.08);
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  transition: background var(--transition), color var(--transition);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 20px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform var(--transition), opacity var(--transition), background var(--transition);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-primary:hover {
+  opacity: 0.88;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-2);
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 0.85rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header .container {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  white-space: nowrap;
+}
+
+.logo-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.search-wrap {
+  flex: 1;
+  position: relative;
+  max-width: 520px;
+}
+
+.search-wrap input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px 10px 38px;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+}
+
+.search-wrap input:focus {
+  outline: 2px solid var(--accent2);
+  outline-offset: -1px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.icon-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+#authSlot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.auth-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.auth-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent2);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.auth-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: none;
+}
+
+/* ---------- Search results dropdown ---------- */
+.search-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  max-height: 400px;
+  overflow-y: auto;
+  z-index: 60;
+  display: none;
+}
+
+.search-results.active {
+  display: block;
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.search-result-item:last-child {
+  border-bottom: none;
+}
+
+.search-result-item:hover {
+  background: var(--surface-2);
+}
+
+.search-empty {
+  padding: 18px 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 40px 0 8px;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+}
+
+.hero p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* ---------- Category chips ---------- */
+.chip-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 20px 0;
+  scrollbar-width: none;
+}
+
+.chip-row::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.chip.active,
+.chip:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+/* ---------- Section headers ---------- */
+.section {
+  padding: 28px 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.section-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.section-head .see-all {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent2);
+}
+
+/* ---------- Horizontal scroller (trending) ---------- */
+.hscroll {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+
+.hscroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- App card ---------- */
+.app-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.app-card:hover {
+  border-color: var(--accent2);
+  transform: translateY(-2px);
+}
+
+.hscroll .app-card {
+  flex-shrink: 0;
+  width: 168px;
+}
+
+.icon-tile {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2rem;
+  color: rgba(255, 255, 255, 0.92);
+  overflow: hidden;
+}
+
+.icon-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.25), transparent 60%);
+}
+
+.icon-tile .ribbon {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 0.62rem;
+  font-family: var(--font-mono);
+  background: rgba(0, 0, 0, 0.35);
+  padding: 2px 6px;
+  border-radius: 5px;
+  z-index: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.app-card .name {
+  font-weight: 600;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-card .dev {
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.rating-row .stars {
+  color: var(--accent);
+  letter-spacing: -1px;
+}
+
+/* ---------- Grid layout ---------- */
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+/* ---------- App details page ---------- */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.details-hero {
+  display: flex;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.details-hero .icon-tile {
+  width: 104px;
+  height: 104px;
+  flex-shrink: 0;
+  font-size: 2.6rem;
+}
+
+.details-meta h1 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  margin: 0 0 4px;
+}
+
+.details-meta .dev {
+  color: var(--accent2);
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 8px;
+}
+
+.details-meta .tagline {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 4px 0 12px;
+}
+
+.details-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.info-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.info-strip .stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.info-strip .stat .label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.info-strip .stat .value {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.screens-scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 20px 0;
+  scrollbar-width: none;
+}
+
+.screens-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.screen-tile {
+  flex-shrink: 0;
+  width: 150px;
+  height: 300px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.description-block {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.description-block h2,
+.reviews-block h2,
+.similar-block h2 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 0 0 12px;
+}
+
+.description-block p {
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* ---------- Reviews ---------- */
+.reviews-block {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.rating-summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.rating-big {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.rating-summary .stars {
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.rating-summary .count {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.review-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.review-form .star-picker {
+  display: flex;
+  gap: 4px;
+  font-size: 1.4rem;
+  margin: 8px 0 12px;
+}
+
+.review-form .star-picker span {
+  cursor: pointer;
+  opacity: 0.35;
+  transition: opacity var(--transition);
+}
+
+.review-form .star-picker span.active {
+  opacity: 1;
+}
+
+.review-form textarea {
+  width: 100%;
+  min-height: 80px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  color: var(--text);
+  font-family: var(--font-body);
+  resize: vertical;
+  margin-bottom: 12px;
+}
+
+.review-login-note {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.review-login-note a {
+  color: var(--accent2);
+  font-weight: 600;
+}
+
+.review-item {
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+
+.review-item .review-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.review-item .avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent2);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.review-item .review-user {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.review-item .review-date {
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin-left: auto;
+}
+
+.review-item .stars {
+  color: var(--accent);
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+.review-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* ---------- Auth pages ---------- */
+.auth-page {
+  min-height: calc(100vh - var(--header-h));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.auth-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  width: 100%;
+  max-width: 380px;
+}
+
+.auth-card h1 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  margin: 0 0 6px;
+}
+
+.auth-card .sub {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 24px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.field input {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 12px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+.field input:focus {
+  outline: 2px solid var(--accent2);
+  outline-offset: -1px;
+}
+
+.form-error {
+  background: rgba(255, 92, 122, 0.12);
+  border: 1px solid rgba(255, 92, 122, 0.4);
+  color: var(--danger);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+  display: none;
+}
+
+.form-error.active {
+  display: block;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.auth-switch a {
+  color: var(--accent2);
+  font-weight: 600;
+}
+
+/* ---------- Empty state ---------- */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--muted);
+}
+
+.empty-state .glyph {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 30px 0 50px;
+  margin-top: 30px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.site-footer .foot-row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  font-size: 0.88rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 200ms ease;
+  z-index: 100;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 560px) {
+  .auth-name {
+    display: inline;
+  }
+}
+
+@media (max-width: 640px) {
+  .info-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .details-hero .icon-tile {
+    width: 84px;
+    height: 84px;
+    font-size: 2.1rem;
+  }
+  .rating-big {
+    font-size: 2.1rem;
+  }
+  .logo span.logo-text {
+    display: none;
+  }
+  .hscroll .app-card {
+    width: 140px;
+  }
+}
+
+@media (max-width: 420px) {
+  .search-wrap {
+    max-width: none;
+  }
+  .app-grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  }
+}
+
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0id2JHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0M2RkYzRCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM3QzVDRkYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9IndiU2hlZW4iIGN4PSIzMCUiIGN5PSIyMCUiIHI9IjcwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC4zNSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjYwJSIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KCiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9InVybCgjd2JHcmFkKSIvPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE2IiBmaWxsPSJ1cmwoI3diU2hlZW4pIi8+CgogIDx0ZXh0IHg9IjMyIiB5PSI0MyIgZm9udC1mYW1pbHk9IidTcGFjZSBHcm90ZXNrJywgJ0FyaWFsIEJsYWNrJywgc2Fucy1zZXJpZiIKICAgICAgICBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjI2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIgogICAgICAgIGZpbGw9IiMxMDEzMEEiIGxldHRlci1zcGFjaW5nPSItMSI+V0I8L3RleHQ+Cjwvc3ZnPgo=" alt="WB App Store logo" class="logo-mark"><span class="logo-text">WB App Store</span></a>
+
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search apps, games, developers…" autocomplete="off" />
+      <div class="search-results" id="searchResults"></div>
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      <div id="authSlot"></div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Find your next favorite app</h1>
+    <p>Hand-picked apps and games, updated daily, free to download.</p>
+  </section>
+
+  <a href="submit.html" class="auth-card" style="max-width:none;margin:20px 0;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+    <div>
+      <strong style="font-family:var(--font-display);">Built an open-source app or game?</strong>
+      <p class="sub" style="margin:4px 0 0;">Submit it to WB App Store — free, no play store required.</p>
+    </div>
+    <span class="btn btn-primary btn-sm">Submit your app →</span>
+  </a>
+
+  <nav class="chip-row" id="categoryChips" aria-label="Categories"></nav>
+
+  <section id="trendingSection">
+    <section class="section">
+      <div class="section-head">
+        <h2>🔥 Trending Apps</h2>
+      </div>
+      <div class="hscroll" id="trendingApps"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>🕹️ Trending Games</h2>
+      </div>
+      <div class="hscroll" id="trendingGames"></div>
+    </section>
+  </section>
+
+  <div id="categorySections"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="container foot-row">
+    <span>© 2026 WB App Store. Open-source apps & games, community-submitted.</span>
+    <a href="submit.html">Submit your app →</a>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+<script>
+/* ============================================================
+   firebase-config.js — Connects the site to your Firebase
+   project ("washu"). Loaded after the Firebase compat SDK
+   scripts, before auth.js / app-details.js.
+   ============================================================ */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBt63HR1KXUn2HBY19Gl_AMOsWH0EvAJps",
+  authDomain: "washu-a7841.firebaseapp.com",
+  projectId: "washu-a7841",
+  storageBucket: "washu-a7841.firebasestorage.app",
+  messagingSenderId: "970371423266",
+  appId: "1:970371423266:web:84d27cd6aa019ccc58be7b",
+  measurementId: "G-FD3SDT8KM1",
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+// Analytics only works over https (not file://), so guard it.
+try {
+  if (location.protocol === "https:" || location.hostname === "localhost") {
+    firebase.analytics();
+  }
+} catch (e) {
+  /* analytics not critical — ignore failures */
+}
+
+</script>
+<script>
+/* ============================================================
+   theme.js — Dark / light mode toggle
+   Applied ASAP (before paint) via inline script in <head> of
+   each page, this file wires up the toggle button once the
+   DOM is ready.
+   ============================================================ */
+
+(function applyStoredThemeImmediately() {
+  const saved = localStorage.getItem("nexus_theme");
+  const theme = saved || "dark";
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+
+function initThemeToggle() {
+  const btn = document.getElementById("themeToggle");
+  if (!btn) return;
+
+  const setIcon = () => {
+    const current = document.documentElement.getAttribute("data-theme");
+    btn.textContent = current === "dark" ? "☀️" : "🌙";
+    btn.setAttribute(
+      "aria-label",
+      current === "dark" ? "Switch to light mode" : "Switch to dark mode"
+    );
+  };
+
+  setIcon();
+
+  btn.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("nexus_theme", next);
+    setIcon();
+  });
+}
+
+document.addEventListener("DOMContentLoaded", initThemeToggle);
+
+</script>
+<script>
+/* ============================================================
+   apps-service.js — Firestore-backed catalog + submissions.
+   The public site reads from here (with a local fallback);
+   the admin page writes through here.
+   ============================================================ */
+
+function slugify(str) {
+  return (
+    str
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "") || "app"
+  );
+}
+
+const AppsService = {
+  async getAll() {
+    const snap = await db.collection("apps").get();
+    return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+  },
+
+  async addApp(app) {
+    const id = slugify(app.name) + "-" + Math.random().toString(36).slice(2, 7);
+    await db
+      .collection("apps")
+      .doc(id)
+      .set({
+        ...app,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      });
+    return id;
+  },
+
+  // Pushes the built-in sample catalog into Firestore, but only if the
+  // "apps" collection is currently empty (safe to click more than once).
+  async seedIfEmpty() {
+    const existing = await db.collection("apps").limit(1).get();
+    if (!existing.empty) return false;
+    const batch = db.batch();
+    SEED_APPS.forEach((app) => {
+      const ref = db.collection("apps").doc(app.id);
+      batch.set(ref, app);
+    });
+    await batch.commit();
+    return true;
+  },
+
+  async getSubmissions(status) {
+    const snap = await db.collection("submissions").where("status", "==", status).get();
+    return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+  },
+
+  async approveSubmission(sub) {
+    const id = slugify(sub.appName) + "-" + Math.random().toString(36).slice(2, 7);
+    await db
+      .collection("apps")
+      .doc(id)
+      .set({
+        name: sub.appName,
+        developer: sub.devName,
+        category: sub.category,
+        tagline: sub.description,
+        description: sub.description,
+        version: "1.0.0",
+        size: "—",
+        updated: new Date().toISOString().slice(0, 10),
+        downloads: "New",
+        requires: "Android 8.0+",
+        rating: 0,
+        ratingCount: 0,
+        accent: "#C6FF3D",
+        accent2: "#0F1115",
+        trending: false,
+        type: sub.category === "games" ? "game" : "app",
+        downloadLink: sub.downloadLink,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      });
+    await db.collection("submissions").doc(sub.id).update({ status: "approved" });
+    return id;
+  },
+
+  async rejectSubmission(id) {
+    await db.collection("submissions").doc(id).update({ status: "rejected" });
+  },
+};
+
+</script>
+<script>
+/* ============================================================
+   data.js — Sample catalog + helpers for WB App Store
+   Icons/screenshots are rendered as CSS gradient tiles (no
+   external images needed) so the site loads instantly.
+   ============================================================ */
+
+const CATEGORIES = [
+  { id: "games", label: "Games", icon: "🎮" },
+  { id: "apps", label: "Apps", icon: "🧩" },
+  { id: "education", label: "Education", icon: "🎓" },
+  { id: "entertainment", label: "Entertainment", icon: "🎬" },
+  { id: "productivity", label: "Productivity", icon: "🗂️" },
+  { id: "photography", label: "Photography", icon: "📷" },
+];
+
+const SEED_APPS = [
+  {
+    id: "pixel-runner",
+    name: "Pixel Runner",
+    developer: "Voltage Games",
+    category: "games",
+    tagline: "Endless retro runner with tight controls",
+    description:
+      "Pixel Runner is a fast-paced endless runner built on a hand-tuned physics engine. Dodge obstacles, chain combo jumps, and unlock 40+ retro-styled characters as you climb the global leaderboard. Offline play supported, no forced ads between runs.",
+    version: "3.4.1",
+    size: "58 MB",
+    updated: "2026-06-28",
+    downloads: "5M+",
+    requires: "Android 8.0+",
+    rating: 4.6,
+    ratingCount: 18240,
+    accent: "#C6FF3D",
+    accent2: "#0F1115",
+    trending: true,
+    type: "game",
+  },
+  {
+    id: "chroma-editor",
+    name: "Chroma Editor",
+    developer: "Studio Lumen",
+    category: "photography",
+    tagline: "Pro-grade photo editing, on-device",
+    description:
+      "Chroma Editor brings RAW editing, curve tools, and AI-assisted masking to your phone. Batch export, custom presets, and non-destructive layers make it a favorite among mobile photographers who want desktop-level control without the desktop.",
+    version: "5.0.2",
+    size: "112 MB",
+    updated: "2026-07-02",
+    downloads: "2M+",
+    requires: "Android 9.0+",
+    rating: 4.8,
+    ratingCount: 9310,
+    accent: "#7C5CFF",
+    accent2: "#0F1115",
+    trending: true,
+    type: "app",
+  },
+  {
+    id: "lexicon-daily",
+    name: "Lexicon Daily",
+    developer: "BrightPath Learning",
+    category: "education",
+    tagline: "Build vocabulary five minutes a day",
+    description:
+      "Lexicon Daily uses spaced repetition to teach you new words across 12 languages. Short daily drills, streak tracking, and offline flashcard decks make it easy to build a habit that sticks.",
+    version: "2.1.0",
+    size: "34 MB",
+    updated: "2026-06-15",
+    downloads: "800K+",
+    requires: "Android 7.0+",
+    rating: 4.7,
+    ratingCount: 4120,
+    accent: "#FFB347",
+    accent2: "#0F1115",
+    trending: false,
+    type: "app",
+  },
+  {
+    id: "nightwave-radio",
+    name: "Nightwave Radio",
+    developer: "Aurora Audio",
+    category: "entertainment",
+    tagline: "Curated lo-fi and synthwave stations",
+    description:
+      "Nightwave Radio streams hand-curated stations for focus, sleep, and late-night coding sessions. Background playback, sleep timer, and a lightweight footprint mean it won't drain your battery overnight.",
+    version: "1.9.4",
+    size: "21 MB",
+    updated: "2026-05-30",
+    downloads: "1.2M+",
+    requires: "Android 8.0+",
+    rating: 4.5,
+    ratingCount: 6754,
+    accent: "#FF5C7A",
+    accent2: "#0F1115",
+    trending: true,
+    type: "app",
+  },
+  {
+    id: "taskgrid",
+    name: "TaskGrid",
+    developer: "Northline Software",
+    category: "productivity",
+    tagline: "Kanban boards that sync everywhere",
+    description:
+      "TaskGrid gives you drag-and-drop kanban boards, recurring tasks, and cross-device sync. Widgets for your home screen and a distraction-free focus mode help you actually finish the list instead of just writing it.",
+    version: "4.2.6",
+    size: "45 MB",
+    updated: "2026-07-05",
+    downloads: "3M+",
+    requires: "Android 8.0+",
+    rating: 4.4,
+    ratingCount: 11032,
+    accent: "#3DD9C6",
+    accent2: "#0F1115",
+    trending: false,
+    type: "app",
+  },
+  {
+    id: "starforge-legends",
+    name: "Starforge Legends",
+    developer: "Iron Comet Studios",
+    category: "games",
+    tagline: "Tactical space RPG with squad building",
+    description:
+      "Command a crew of salvaged mechs across a war-torn galaxy. Starforge Legends blends turn-based tactics with a deep loot system, weekly co-op raids, and a story campaign that runs 25+ hours without a single paywall wall.",
+    version: "2.7.0",
+    size: "890 MB",
+    updated: "2026-07-10",
+    downloads: "4.5M+",
+    requires: "Android 9.0+",
+    rating: 4.9,
+    ratingCount: 27650,
+    accent: "#5B8DEF",
+    accent2: "#0F1115",
+    trending: true,
+    type: "game",
+  },
+  {
+    id: "quickcart",
+    name: "QuickCart",
+    developer: "Northline Software",
+    category: "apps",
+    tagline: "Shared grocery lists for busy households",
+    description:
+      "QuickCart keeps everyone's shopping list in sync in real time. Add items by voice, auto-sort by aisle, and split recurring purchases between household members. Works fully offline with sync-on-reconnect.",
+    version: "1.5.3",
+    size: "27 MB",
+    updated: "2026-06-20",
+    downloads: "650K+",
+    requires: "Android 7.0+",
+    rating: 4.3,
+    ratingCount: 2985,
+    accent: "#C6FF3D",
+    accent2: "#0F1115",
+    trending: false,
+    type: "app",
+  },
+  {
+    id: "mathforge",
+    name: "MathForge",
+    developer: "BrightPath Learning",
+    category: "education",
+    tagline: "Visual algebra and calculus practice",
+    description:
+      "MathForge turns abstract equations into interactive graphs you can drag and reshape. Step-by-step solution breakdowns help students see where they went wrong instead of just marking answers incorrect.",
+    version: "3.0.1",
+    size: "40 MB",
+    updated: "2026-06-11",
+    downloads: "1.1M+",
+    requires: "Android 8.0+",
+    rating: 4.6,
+    ratingCount: 5310,
+    accent: "#7C5CFF",
+    accent2: "#0F1115",
+    trending: false,
+    type: "app",
+  },
+  {
+    id: "driftline-kart",
+    name: "Driftline Kart",
+    developer: "Voltage Games",
+    category: "games",
+    tagline: "Arcade kart racing with local co-op",
+    description:
+      "Driftline Kart packs 24 tracks, split-screen co-op for up to four players, and a track editor for building your own courses. Tight drift mechanics reward mastery without punishing newcomers.",
+    version: "1.8.2",
+    size: "410 MB",
+    updated: "2026-06-25",
+    downloads: "2.8M+",
+    requires: "Android 9.0+",
+    rating: 4.7,
+    ratingCount: 14210,
+    accent: "#FFB347",
+    accent2: "#0F1115",
+    trending: true,
+    type: "game",
+  },
+  {
+    id: "streamvault",
+    name: "StreamVault",
+    developer: "Aurora Audio",
+    category: "entertainment",
+    tagline: "One inbox for every show you watch",
+    description:
+      "StreamVault tracks what you're watching across services and tells you where to find the next episode. Get notified the moment a new season drops, and build a queue that survives across apps.",
+    version: "2.4.0",
+    size: "33 MB",
+    updated: "2026-06-08",
+    downloads: "900K+",
+    requires: "Android 8.0+",
+    rating: 4.2,
+    ratingCount: 3320,
+    accent: "#FF5C7A",
+    accent2: "#0F1115",
+    trending: false,
+    type: "app",
+  },
+  {
+    id: "focusframe",
+    name: "FocusFrame",
+    developer: "Studio Lumen",
+    category: "productivity",
+    tagline: "Screen time limits that actually stick",
+    description:
+      "FocusFrame blocks distracting apps during the hours you choose, with a gentle escalation system instead of a hard wall. Weekly reports show real trends, not just guilt-trip notifications.",
+    version: "1.3.5",
+    size: "18 MB",
+    updated: "2026-07-01",
+    downloads: "1.4M+",
+    requires: "Android 7.0+",
+    rating: 4.5,
+    ratingCount: 6011,
+    accent: "#3DD9C6",
+    accent2: "#0F1115",
+    trending: false,
+    type: "app",
+  },
+  {
+    id: "shuttersync",
+    name: "ShutterSync",
+    developer: "Studio Lumen",
+    category: "photography",
+    tagline: "Auto-backup for every photo you take",
+    description:
+      "ShutterSync backs up full-resolution photos the moment you take them, over Wi-Fi only if you prefer. Smart albums group by trip and face, and everything stays end-to-end encrypted in transit.",
+    version: "6.1.0",
+    size: "52 MB",
+    updated: "2026-06-30",
+    downloads: "3.6M+",
+    requires: "Android 8.0+",
+    rating: 4.4,
+    ratingCount: 8890,
+    accent: "#5B8DEF",
+    accent2: "#0F1115",
+    trending: false,
+    type: "app",
+  },
+];
+
+/* ---------- Seed reviews (used only if no local reviews saved) ---------- */
+const SEED_REVIEWS = {
+  "pixel-runner": [
+    { user: "MiraK", rating: 5, text: "Controls feel amazing, best runner on the store.", date: "2026-07-01" },
+    { user: "devon_j", rating: 4, text: "Great game, wish there were more characters to unlock early on.", date: "2026-06-20" },
+  ],
+  "starforge-legends": [
+    { user: "TacticsFan", rating: 5, text: "The co-op raids are genuinely the best part of my week.", date: "2026-07-11" },
+  ],
+};
+
+/* ---------- Helpers ---------- */
+const AppStoreData = {
+  _cache: null,
+
+  async _load() {
+    if (this._cache) return this._cache;
+    try {
+      const apps = await AppsService.getAll();
+      this._cache = apps.length ? apps : SEED_APPS;
+    } catch (err) {
+      console.error("Couldn't load live catalog, using offline fallback:", err);
+      this._cache = SEED_APPS;
+    }
+    return this._cache;
+  },
+
+  async all() {
+    return this._load();
+  },
+  async byId(id) {
+    const apps = await this._load();
+    return apps.find((a) => a.id === id) || null;
+  },
+  async trending(type) {
+    const apps = await this._load();
+    return apps.filter((a) => a.trending && (!type || a.type === type));
+  },
+  async byCategory(catId) {
+    const apps = await this._load();
+    return apps.filter((a) => a.category === catId);
+  },
+  async search(query) {
+    const q = query.trim().toLowerCase();
+    if (!q) return [];
+    const apps = await this._load();
+    return apps.filter(
+      (a) =>
+        a.name.toLowerCase().includes(q) ||
+        a.developer.toLowerCase().includes(q) ||
+        a.category.toLowerCase().includes(q) ||
+        (a.tagline || "").toLowerCase().includes(q)
+    );
+  },
+  categoryLabel(id) {
+    const c = CATEGORIES.find((c) => c.id === id);
+    return c ? c.label : id;
+  },
+  seedReviews(appId) {
+    return SEED_REVIEWS[appId] || [];
+  },
+};
+
+window.CATEGORIES = CATEGORIES;
+window.AppStoreData = AppStoreData;
+
+</script>
+<script>
+/* ============================================================
+   auth.js — Real accounts via Firebase Authentication
+   (email/password). User profile (name) is stored in
+   Firebase Auth's displayName, mirrored to Firestore "users".
+   ============================================================ */
+
+function friendlyAuthError(err) {
+  switch (err.code) {
+    case "auth/email-already-in-use":
+      return "An account with that email already exists.";
+    case "auth/invalid-email":
+      return "That email address looks invalid.";
+    case "auth/weak-password":
+      return "Password should be at least 6 characters.";
+    case "auth/missing-password":
+      return "Please enter a password.";
+    case "auth/user-not-found":
+    case "auth/wrong-password":
+    case "auth/invalid-credential":
+      return "Incorrect email or password.";
+    case "auth/too-many-requests":
+      return "Too many attempts. Please wait a moment and try again.";
+    default:
+      return err.message || "Something went wrong. Please try again.";
+  }
+}
+
+const Auth = {
+  currentUser() {
+    return auth.currentUser;
+  },
+
+  currentUserName() {
+    const u = auth.currentUser;
+    if (!u) return null;
+    return u.displayName || u.email;
+  },
+
+  async signup(name, email, password) {
+    try {
+      const cred = await auth.createUserWithEmailAndPassword(email, password);
+      await cred.user.updateProfile({ displayName: name });
+      await db.collection("users").doc(cred.user.uid).set({
+        name,
+        email,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      });
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: friendlyAuthError(err) };
+    }
+  },
+
+  async login(email, password) {
+    try {
+      await auth.signInWithEmailAndPassword(email, password);
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: friendlyAuthError(err) };
+    }
+  },
+
+  async logout() {
+    await auth.signOut();
+  },
+};
+
+/* ---------- Shared header auth-state rendering ---------- */
+function renderAuthState() {
+  const slot = document.getElementById("authSlot");
+  if (!slot) return;
+
+  slot.innerHTML = `<span class="auth-loading" style="color:var(--muted);font-size:0.85rem;">Loading…</span>`;
+
+  auth.onAuthStateChanged((user) => {
+    if (user) {
+      const name = user.displayName || user.email;
+      slot.innerHTML = `
+        <div class="auth-chip">
+          <span class="auth-avatar">${name.charAt(0).toUpperCase()}</span>
+          <span class="auth-name">${name}</span>
+          <button class="btn btn-ghost btn-sm" id="logoutBtn">Log out</button>
+        </div>
+      `;
+      document.getElementById("logoutBtn").addEventListener("click", async () => {
+        await Auth.logout();
+        window.location.reload();
+      });
+    } else {
+      slot.innerHTML = `
+        <a href="login.html" class="btn btn-ghost btn-sm">Log in</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Sign up</a>
+      `;
+    }
+
+    document.dispatchEvent(new CustomEvent("nexus-auth-ready", { detail: { user } }));
+  });
+}
+
+document.addEventListener("DOMContentLoaded", renderAuthState);
+
+</script>
+<script>
+/* ============================================================
+   ui.js — Shared rendering helpers used across pages
+   ============================================================ */
+
+function starString(rating) {
+  const full = Math.round(rating);
+  return "★".repeat(full) + "☆".repeat(5 - full);
+}
+
+function initials(name) {
+  return name.trim().charAt(0).toUpperCase();
+}
+
+function appCardHTML(app) {
+  return `
+    <a class="app-card" href="app-details.html?id=${encodeURIComponent(app.id)}">
+      <div class="icon-tile" style="background:linear-gradient(135deg, ${app.accent}, ${app.accent2})">
+        <span class="ribbon">${AppStoreData.categoryLabel(app.category)}</span>
+        ${initials(app.name)}
+      </div>
+      <div class="name">${app.name}</div>
+      <div class="dev">${app.developer}</div>
+      <div class="rating-row">
+        <span class="stars">${starString(app.rating)}</span>
+        <span>${app.rating.toFixed(1)}</span>
+      </div>
+    </a>
+  `;
+}
+
+function renderCardsInto(containerId, apps, emptyMessage) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  if (!apps.length) {
+    el.innerHTML = `<div class="empty-state"><div class="glyph">🔍</div><p>${emptyMessage || "Nothing here yet."}</p></div>`;
+    return;
+  }
+  el.innerHTML = apps.map(appCardHTML).join("");
+}
+
+let toastTimer = null;
+function showToast(message) {
+  let toast = document.querySelector(".toast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.className = "toast";
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+}
+
+</script>
+<script>
+/* ============================================================
+   main.js — Home page rendering + search + category filtering
+   ============================================================ */
+
+function renderCategoryChips() {
+  const row = document.getElementById("categoryChips");
+  if (!row) return;
+  row.innerHTML =
+    `<a href="#" class="chip active" data-cat="all">✨ All</a>` +
+    CATEGORIES.map(
+      (c) => `<a href="#" class="chip" data-cat="${c.id}">${c.icon} ${c.label}</a>`
+    ).join("");
+
+  row.addEventListener("click", (e) => {
+    const chip = e.target.closest(".chip");
+    if (!chip) return;
+    e.preventDefault();
+    row.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+    chip.classList.add("active");
+    filterByCategory(chip.dataset.cat);
+  });
+}
+
+async function renderHomeSections() {
+  renderCardsInto("trendingApps", await AppStoreData.trending("app"));
+  renderCardsInto("trendingGames", await AppStoreData.trending("game"));
+
+  const catContainer = document.getElementById("categorySections");
+  catContainer.innerHTML = CATEGORIES.map(
+    (c) => `
+      <section class="section" data-cat-section="${c.id}">
+        <div class="section-head">
+          <h2>${c.icon} ${c.label}</h2>
+        </div>
+        <div class="app-grid" id="grid-${c.id}"></div>
+      </section>
+    `
+  ).join("");
+
+  for (const c of CATEGORIES) {
+    renderCardsInto(`grid-${c.id}`, await AppStoreData.byCategory(c.id));
+  }
+}
+
+function filterByCategory(catId) {
+  const trendingSection = document.getElementById("trendingSection");
+  const catSections = document.querySelectorAll("[data-cat-section]");
+
+  if (catId === "all") {
+    trendingSection.style.display = "";
+    catSections.forEach((s) => (s.style.display = ""));
+  } else {
+    trendingSection.style.display = "none";
+    catSections.forEach((s) => {
+      s.style.display = s.dataset.catSection === catId ? "" : "none";
+    });
+  }
+}
+
+function initSearch() {
+  const input = document.getElementById("searchInput");
+  const results = document.getElementById("searchResults");
+  if (!input || !results) return;
+
+  let requestId = 0;
+
+  const runSearch = async () => {
+    const q = input.value;
+    const thisRequest = ++requestId;
+    if (!q.trim()) {
+      results.classList.remove("active");
+      results.innerHTML = "";
+      return;
+    }
+    const matches = (await AppStoreData.search(q)).slice(0, 8);
+    if (thisRequest !== requestId) return; // a newer keystroke has since fired
+
+    results.classList.add("active");
+    if (!matches.length) {
+      results.innerHTML = `<div class="search-empty">No apps match “${q}”.</div>`;
+      return;
+    }
+    results.innerHTML = matches
+      .map(
+        (a) => `
+        <a class="search-result-item" href="app-details.html?id=${encodeURIComponent(a.id)}">
+          <div class="icon-tile" style="width:40px;height:40px;font-size:1rem;border-radius:10px;background:linear-gradient(135deg, ${a.accent}, ${a.accent2})">${initials(a.name)}</div>
+          <div>
+            <div class="name" style="font-size:0.88rem">${a.name}</div>
+            <div class="dev">${AppStoreData.categoryLabel(a.category)}</div>
+          </div>
+        </a>`
+      )
+      .join("");
+  };
+
+  input.addEventListener("input", runSearch);
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".search-wrap")) {
+      results.classList.remove("active");
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderCategoryChips();
+  renderHomeSections();
+  initSearch();
+});
+
+</script>
+</body>
+</html>
